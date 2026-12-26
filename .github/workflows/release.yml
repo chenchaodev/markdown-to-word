@@ -180,10 +180,11 @@ jobs:
           fi
 
       # 地板版本(engines >=22.13.0)与 ci.yml 主 job 一致:发布环境与门禁环境同 Node 口径
+      # 发布 job 生成运行时产物,禁用 npm 缓存以消除 cache-poisoning(zizmor 建议项)
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22.13.0
-          cache: npm
+          package-manager-cache: false
 
       # Node 口径与门禁链自检:与依赖安装解耦,版本/命令漂移时在 npm ci 之前即 fail fast
       - name: Check engineering contract
